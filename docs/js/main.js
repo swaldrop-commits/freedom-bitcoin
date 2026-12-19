@@ -9,7 +9,7 @@
         rows[i].hidden=!m;if(m)shown++;}
       if(none)none.hidden=shown>0;});}
 })();
-(function(){var r=document.querySelectorAll('form input[name=_next]');for(var i=0;i<r.length;i++)r[i].value=new URL('thank-you.html',location.href).href;})();
+(function(){var r=document.querySelectorAll('form input[name=redirect]');for(var i=0;i<r.length;i++)r[i].value=new URL('thank-you.html',location.href).href;})();
 (function(){
   var links=[].slice.call(document.querySelectorAll('a.lb'));if(!links.length)return;
   var i=0,box=document.createElement('div');box.className='lightbox';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Photo viewer');box.hidden=true;

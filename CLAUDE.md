@@ -20,5 +20,5 @@ Convert to WebP at 800 and 1600 px wide (Pillow, quality ~78, apply EXIF rotatio
 ## Rules
 - Never retype a Bitcoin address by hand. Change addresses only from a file or list the owner provides, and check the Base58 checksum before publishing.
 - Page file names match the old Web.com site (01_addresses, 005_addresses, what_is_bitcoin, ...) so old links keep working.
-- Contact and order forms post to FormSubmit.co (`FORM_TO` and `FORM_CC` in build.py).
+- Contact and order forms post to Web3Forms (`WEB3FORMS_KEY` in build.py).
 - Ask before deleting pages or changing addresses, mintage numbers, or the legal pages.
