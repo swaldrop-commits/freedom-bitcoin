@@ -103,3 +103,5 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .lightbox button:hover,.lightbox button:focus-visible{background:var(--gold);color:#111;border-color:var(--gold);outline:none}
 .lb-close{top:16px;right:16px}.lb-prev{left:14px;top:50%;transform:translateY(-50%)}.lb-next{right:14px;top:50%;transform:translateY(-50%)}
 @media (max-width:600px){.lightbox{padding:64px 8px 72px}.lb-prev,.lb-next{top:auto;bottom:14px;transform:none}.lb-prev{left:calc(50% - 64px)}.lb-next{right:calc(50% - 64px)}}
+@media (max-width:860px){.hero-grid{gap:0}.hero-grid>div{display:contents}.hero-grid h1{order:1}.hero-grid .tagline{order:2}.hero-coin{order:3!important;max-width:220px;margin:6px auto 22px}.hero-grid>div>p:not(.tagline){order:4}.home-hero{padding-top:36px}}
+@media (max-width:860px){.hero-grid>div>p{margin:0 0 1em}.hero-grid .tagline{margin:0}.hero-grid .actions{margin-top:8px}}
