@@ -17,7 +17,7 @@ p,li{text-wrap:pretty}h1,h2,h3,.lead,.tagline,th,label,legend{text-wrap:balance}
 .btn--ghost{border-color:var(--gold);color:var(--gold);background:transparent}.btn--ghost:hover{background:rgba(241,194,50,.1)}
 /* header */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(11,13,16,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.site-header .container{display:flex;align-items:center;justify-content:space-between;min-height:100px;gap:24px;max-width:none;padding:0 24px}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;min-height:100px;gap:24px;max-width:calc(var(--max) + 140px);padding:0 24px}
 .brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;font-weight:700;font-size:1.5rem;letter-spacing:.04em;white-space:nowrap}
 .brand img{width:76px;height:76px}
 .nav ul{list-style:none;display:flex;align-items:center;gap:6px;margin:0;padding:0}
