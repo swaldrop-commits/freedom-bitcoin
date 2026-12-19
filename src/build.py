@@ -129,7 +129,6 @@ def pic(name, alt, sizes="100vw", eager=False, w=1600, h=1067, cls=""):
 def header(current):
     cur = ' aria-current="page"'
     items = "".join(f'<li><a href="{h}"{cur if h == current else ""}>{l}</a></li>' for h, l in NAV)
-    items += '<li><a class="btn btn--gold" href="order_today.html">Reserve a Coin</a></li>'
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="container">
   <a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="76" height="76"><span>FREEDOM BITCOIN</span></a>
@@ -282,6 +281,7 @@ def build_lists():
   {''.join(tr)}
   </tbody></table></div>
   <p class="no-results muted" hidden>No coins match that search.</p>
+  <p class="actions"><a class="btn btn--gold" href="order_today.html">Reserve a Coin</a></p>
 </div></section>"""
         page(c["file"], f'{c["label"]} BTC Freedom Coin Addresses | Freedom Bitcoin',
              f'Serial numbers and public Bitcoin addresses for all {c["label"]} BTC Freedom coins. Verify your coin and check its balance on the blockchain.',
@@ -296,6 +296,7 @@ def build_101():
 <section class="section"><div class="container">
   <p class="intro">Bitcoin isn’t just money. It’s a revolution in financial sovereignty, individual liberty, and truth in economics. Below you’ll find a curated path to understanding Bitcoin through articles, videos, and documentaries. Whether you're brand new or looking to go deeper, these resources are here to guide you.</p>
   <div class="res-grid">{secs}</div>
+  <p class="actions"><a class="btn btn--gold" href="order_today.html">Reserve a Coin</a></p>
 </div></section>"""
     page("what_is_bitcoin.html", "Bitcoin 101: Videos, Articles & Documentaries | Freedom Bitcoin",
          "A curated path to understanding Bitcoin: the problem it solves, how it works, wallets, documentaries, and articles.",
