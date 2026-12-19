@@ -12,7 +12,7 @@ TODAY = datetime.date.today().isoformat()
 # Forms post to FormSubmit.co (free). FORM_TO gets each submission; FORM_CC get copies.
 # After FormSubmit's activation email is confirmed, replace FORM_TO with the private code it gives (hides the address).
 FORM_TO = "swaldrop@gmail.com"
-FORM_CC = "cbrjosh@aol.com,info@polymerbit.com"
+FORM_CC = ""  # testing: Steve only. When he OKs it: "cbrjosh@aol.com,info@polymerbit.com"
 USE_CUSTOM_DOMAIN = False  # True once freedom-bitcoin.com DNS points at GitHub Pages (writes docs/CNAME)
 GA_ID = ""  # optional Google Analytics 4 id, e.g. "G-XXXXXXX"
 
@@ -182,10 +182,10 @@ def hero(h1, sub=""):
     return f'<section class="page-hero"><div class="container"><h1>{h1}</h1>{s}</div></section>'
 
 def form(fields, subject, button="Submit"):
+    cc = f'  <input type="hidden" name="_cc" value="{FORM_CC}">\n' if FORM_CC else ""
     return f"""<form class="form" action="https://formsubmit.co/{FORM_TO}" method="POST">
   <input type="hidden" name="_subject" value="{e(subject)}">
-  <input type="hidden" name="_cc" value="{FORM_CC}">
-  <input type="hidden" name="_template" value="table">
+{cc}  <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_captcha" value="false">
   <input type="hidden" name="_next" value="{SITE}/thank-you.html">
   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
