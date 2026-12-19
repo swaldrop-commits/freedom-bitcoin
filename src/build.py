@@ -239,12 +239,12 @@ def build_home():
 </div></section>
 
 <section class="section section--alt"><div class="container">
-  <h2 class="center">Limited Production</h2>
+  <h2>Limited Production</h2>
   <table class="mintage"><thead><tr><th>Denomination</th><th>Metal</th><th>Produced</th></tr></thead><tbody>{rows}</tbody></table>
 </div></section>
 
 <section class="section"><div class="container">
-  <h2 class="center">The Coins</h2>
+  <h2>The Coins</h2>
   <div class="gallery">{g}</div>
 </div></section>"""
     schema = {"@context": "https://schema.org", "@type": "Organization", "name": BIZ["name"], "url": SITE, "logo": SITE + "/img/icon-512.png"}
@@ -272,10 +272,12 @@ def build_lists():
   <div class="intro">
   <p>Each coin we create is uniquely identified by a serial number and a corresponding Bitcoin public address.</p>
   <p>Verify your {c["label"]} BTC Freedom coin below, or click any address to confirm it and its amount on <a href="https://www.blockchain.com/explorer" target="_blank" rel="noopener">Blockchain.com</a>.</p>
-  <p class="center"><a class="btn btn--ghost" href="data/{csvname}" download>Download the full list (spreadsheet)</a></p>
   </div>
-  <div class="table-tools"><label for="q">Find your coin</label><input id="q" type="search" placeholder="Serial number, identifier, or address" data-filter="addr-table"></div>
-  <p class="muted small center">Below is a full list of all {len(rows)} coin serial numbers and associated addresses.</p>
+  <div class="table-tools">
+    <div class="search"><label for="q">Find your coin</label><input id="q" type="search" placeholder="Serial number, identifier, or address" data-filter="addr-table"></div>
+    <a class="btn btn--ghost btn--sm" href="data/{csvname}" download>Download spreadsheet</a>
+  </div>
+  <p class="muted small">All {len(rows)} coin serial numbers and their public addresses.</p>
   <div class="table-wrap"><table class="addr" id="addr-table"><thead><tr><th>Serial Number</th><th>Identifier</th><th>Public Address</th></tr></thead><tbody>
   {''.join(tr)}
   </tbody></table></div>
@@ -342,8 +344,8 @@ def build_forms():
                      for i, v in enumerate(["Loaded Coin. Buyer To Load Coin", "Unloaded Coin", "Either One"]))
     f = form(field("name", "Full Name", required=True, ac="name") + field("email", "Email Address", "email", True, "email")
              + field("phone", "Phone Number", "tel", ac="tel")
-             + f'<fieldset class="field"><legend>Which Coin Would You Like To Purchase? <span aria-hidden="true">*</span></legend>{radios}</fieldset>'
              + field("quantity", "How many coins would you like?", "number", True)
+             + f'<fieldset class="field"><legend>Which Coin Would You Like To Purchase? <span aria-hidden="true">*</span></legend>{radios}</fieldset>'
              + field("details", "Additional Details or Questions", "textarea"),
              "New coin reservation from Freedom-Bitcoin.com", "Reserve My Coin")
     body = hero("RESERVE YOUR COIN") + f"""
@@ -356,10 +358,10 @@ def build_forms():
 
     page("thank-you.html", "Thank You | Freedom Bitcoin", "Thanks for reaching out.",
          hero("THANK YOU", "We received your message and will get back to you within 1–2 business days.") +
-         '<section class="section"><div class="container center"><a class="btn btn--gold" href="index.html">Back to home</a></div></section>', noindex=True)
+         '<section class="section"><div class="container"><a class="btn btn--gold" href="index.html">Back to home</a></div></section>', noindex=True)
     page("404.html", "Page Not Found | Freedom Bitcoin", "Page not found.",
          hero("PAGE NOT FOUND", "That page doesn't exist.") +
-         '<section class="section"><div class="container center"><a class="btn btn--gold" href="index.html">Go to the home page</a></div></section>', noindex=True)
+         '<section class="section"><div class="container"><a class="btn btn--gold" href="index.html">Go to the home page</a></div></section>', noindex=True)
 
 def build_meta():
     sm = "".join(f"<url><loc>{SITE}/{'' if f == 'index.html' else f.replace('.html', '')}</loc><lastmod>{TODAY}</lastmod></url>"
