@@ -212,7 +212,7 @@ def build_home():
         ("icg-graded-freedom-coins", "ICG graded Freedom Bitcoin coins with serial labels", 1067),
         ("graded-freedom-coins-row", "A row of slabbed Freedom Bitcoin coins", 1033),
     ]
-    g = "".join(f'<figure>{pic(n, a, "(max-width: 700px) 100vw, 33vw", h=h)}</figure>' for n, a, h in gallery)
+    g = "".join(f'<figure><a class="lb" href="img/{n}-1600.webp" aria-label="View larger: {e(a)}">{pic(n, a, "(max-width: 700px) 100vw, 33vw", h=h)}</a></figure>' for n, a, h in gallery)
     rows = "".join(f"<tr><td>{d}</td><td>{m}</td><td>{q}</td></tr>" for d, m, q in MINTAGE)
     body = f"""
 <section class="home-hero"><div class="container hero-grid">
