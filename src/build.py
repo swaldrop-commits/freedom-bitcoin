@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the Freedom Bitcoin static site into ../docs (GitHub Pages serves docs/).
 Edit content here and re-run:  python3 src/build.py"""
-import json, os, csv, html, datetime
+import json, os, re, csv, html, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "..", "docs")
@@ -127,11 +127,12 @@ def pic(name, alt, sizes="100vw", eager=False, w=1600, h=1067, cls=""):
             f'sizes="{sizes}" alt="{e(alt)}" width="{w}" height="{h}" {load}{c}>')
 
 def header(current):
-    items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{l}</a></li>' for h, l in NAV)
+    cur = ' aria-current="page"'
+    items = "".join(f'<li><a href="{h}"{cur if h == current else ""}>{l}</a></li>' for h, l in NAV)
     items += '<li><a class="btn btn--gold" href="order_today.html">Reserve a Coin</a></li>'
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="container">
-  <a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="56" height="56"><span>FREEDOM BITCOIN</span></a>
+  <a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="76" height="76"><span>FREEDOM BITCOIN</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Main"><ul>{items}</ul></nav>
 </div></header>"""
@@ -161,7 +162,7 @@ def page(file, title, desc, body, current=None, noindex=False, schema=None):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/img/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#0b0d10">
 <link rel="stylesheet" href="css/styles.css">{ga}{ld}
 </head><body>
@@ -171,6 +172,8 @@ def page(file, title, desc, body, current=None, noindex=False, schema=None):
 <script src="js/main.js" defer></script>
 </body></html>
 """
+    # No one-word last lines: glue the last two words of every paragraph, list item and heading.
+    doc = re.sub(r"(?<=[^\s>]) ([^\s<>]+)((?:</a>|</strong>)?</(?:p|li|h1|h2|h3|legend)>)", r"&nbsp;\1\2", doc)
     open(os.path.join(OUT, file), "w", encoding="utf-8").write(doc)
 
 def hero(h1, sub=""):
@@ -197,7 +200,8 @@ def field(name, label, kind="text", required=False, ac=""):
         inp = f'<textarea id="{name}" name="{name}" rows="6"{r}></textarea>'
     else:
         inp = f'<input id="{name}" name="{name}" type="{kind}"{r}{a}>'
-    return f'<div class="field"><label for="{name}">{label}{" <span aria-hidden=\"true\">*</span>" if required else ""}</label>{inp}</div>'
+    star = ' <span aria-hidden="true">*</span>' if required else ""
+    return f'<div class="field"><label for="{name}">{label}{star}</label>{inp}</div>'
 
 # ---------------------------------------------------------------- pages
 def build_home():
@@ -224,7 +228,7 @@ def build_home():
   <img class="hero-coin" src="img/freedom-coin-01-btc-lady-liberty.webp" alt=".01 Bitcoin Freedom coin with Lady Liberty and the words Bitcoin Is Freedom" width="1000" height="999" fetchpriority="high">
 </div></section>
 
-<section class="section"><div class="container narrow story">
+<section class="section"><div class="container story">
   <h2>Where Value Meets Meaning...</h2>
   <p>I’ve been into coin collecting ever since I was a kid. It was something I did with my dad, bonding over wheat pennies, nickels, dimes, and quarters. That love for coins never really went away. I still enjoy the craftsmanship and history behind beautiful American currency, especially the ones featuring Lady Liberty.</p>
   <p>Years later I discovered Bitcoin, and it completely changed how I think about money, value, and the world around me. As I tried to explain it to friends, family, and coworkers, I realized that people often need something tangible to help them understand digital currency.</p>
@@ -234,9 +238,9 @@ def build_home():
   <p>I hope you find these coins as beautiful and meaningful as I do. Maybe they’ll bring back a little of that childhood nostalgia, just like they did for me.</p>
 </div></section>
 
-<section class="section section--alt"><div class="container narrow">
-  <h2>Limited Production</h2>
-  <table class="mintage"><thead><tr><th>Denomination</th><th>Metal</th><th>Total produced</th></tr></thead><tbody>{rows}</tbody></table>
+<section class="section section--alt"><div class="container">
+  <h2 class="center">Limited Production</h2>
+  <table class="mintage"><thead><tr><th>Denomination</th><th>Metal</th><th>Produced</th></tr></thead><tbody>{rows}</tbody></table>
 </div></section>
 
 <section class="section"><div class="container">
@@ -265,13 +269,13 @@ def build_lists():
             tr.append(f'<tr><td>{e(r["serial"])}</td><td class="mono">{e(r["identifier"]) if r["identifier"] not in ("NA","N/A") else ""}</td><td>{cell}</td></tr>')
         body = hero(f'VERIFIED {c["label"]} BTC FREEDOM COIN ADDRESSES') + f"""
 <section class="section"><div class="container">
-  <div class="narrow">
+  <div class="intro">
   <p>Each coin we create is uniquely identified by a serial number and a corresponding Bitcoin public address.</p>
-  <p>You can use this page to verify your {c["label"]} BTC Freedom coin address, or click any address to check it on <a href="https://www.blockchain.com/explorer" target="_blank" rel="noopener">Blockchain.com</a> and confirm the address and amount.</p>
+  <p>Verify your {c["label"]} BTC Freedom coin below, or click any address to confirm it and its amount on <a href="https://www.blockchain.com/explorer" target="_blank" rel="noopener">Blockchain.com</a>.</p>
   <p><a class="btn btn--ghost" href="data/{csvname}" download>Download the full list (spreadsheet)</a></p>
   </div>
   <div class="table-tools"><label for="q">Find your coin</label><input id="q" type="search" placeholder="Serial number, identifier, or address" data-filter="addr-table"></div>
-  <p class="muted small">Below is a full list of all {len(rows)} coin serial numbers and associated addresses.</p>
+  <p class="muted small center">Below is a full list of all {len(rows)} coin serial numbers and associated addresses.</p>
   <div class="table-wrap"><table class="addr" id="addr-table"><thead><tr><th>Serial Number</th><th>Identifier</th><th>Public Address</th></tr></thead><tbody>
   {''.join(tr)}
   </tbody></table></div>
@@ -288,7 +292,7 @@ def build_101():
         "</ul></div>" for h, links in BITCOIN_101)
     body = hero("WHAT IS BITCOIN?", "Explore the Why, What, and How of Bitcoin") + f"""
 <section class="section"><div class="container">
-  <p class="narrow">Bitcoin isn’t just money. It’s a revolution in financial sovereignty, individual liberty, and truth in economics. Below you’ll find a curated path to understanding Bitcoin through articles, videos, and documentaries. Whether you're brand new or looking to go deeper, these resources are here to guide you.</p>
+  <p class="intro">Bitcoin isn’t just money. It’s a revolution in financial sovereignty, individual liberty, and truth in economics. Below you’ll find a curated path to understanding Bitcoin through articles, videos, and documentaries. Whether you're brand new or looking to go deeper, these resources are here to guide you.</p>
   <div class="res-grid">{secs}</div>
 </div></section>"""
     page("what_is_bitcoin.html", "Bitcoin 101: Videos, Articles & Documentaries | Freedom Bitcoin",
@@ -297,7 +301,7 @@ def build_101():
 
 def legal(file, title, sections):
     s = "".join(f"<h2>{h}</h2>{b}" for h, b in sections)
-    body = hero(title.upper()) + f'<section class="section"><div class="container narrow legal"><p class="muted">Effective Date: January 1st, 2025<br>Last Updated: April 10th, 2025</p>{s}</div></section>'
+    body = hero(title.upper()) + f'<section class="section"><div class="container legal"><p class="muted">Effective Date: January 1st, 2025<br>Last Updated: April 10th, 2025</p>{s}</div></section>'
     page(file, f"{title} | Freedom Bitcoin", f"{title} for Freedom-Bitcoin.com.", body)
 
 def build_legal():
@@ -326,10 +330,10 @@ def build_forms():
     f = form(field("name", "Name", required=True, ac="name") + field("email", "Email Address", "email", True, "email")
              + field("message", "Question or comment", "textarea", True), "New question from Freedom-Bitcoin.com")
     body = hero("CONTACT US", "Have a question about our collectible coins?") + f"""
-<section class="section"><div class="container narrow">
+<section class="section"><div class="container"><div class="intro">
   <p>Fill out the form below and we’ll get back to you as soon as possible. We aim to respond within 1–2 business days.</p>
   <p>If you're interested in placing an order, please visit the <a href="order_today.html">Place Order</a> page so we can better assist you.</p>
-  <p>We look forward to hearing from you.</p>
+  <p>We look forward to hearing from you.</p></div>
   {f}
 </div></section>"""
     page("contact.html", "Contact Us | Freedom Bitcoin", "Questions about Freedom Bitcoin collectible coins? Send us a message and we'll reply within 1–2 business days.", body, "contact.html")
@@ -343,19 +347,19 @@ def build_forms():
              + field("details", "Additional Details or Questions", "textarea"),
              "New coin reservation from Freedom-Bitcoin.com", "Reserve My Coin")
     body = hero("RESERVE YOUR COIN") + f"""
-<section class="section"><div class="container narrow">
+<section class="section"><div class="container"><div class="intro">
   <p>We’re currently accepting orders through the form below. Each coin is part of a limited run and may be available loaded or unloaded. To reserve yours, please complete the form and we’ll get back to you promptly with confirmation and payment details.</p>
-  <p class="note">Note: Payments are handled manually at this time. BTC preferred; other options available upon request.</p>
+  <p class="note">Note: Payments are handled manually at this time. BTC preferred; other options available upon request.</p></div>
   {f}
 </div></section>"""
     page("order_today.html", "Reserve Your Coin | Freedom Bitcoin", "Reserve a limited edition Freedom Bitcoin coin, loaded or unloaded. We'll follow up with confirmation and payment details.", body, "order_today.html")
 
     page("thank-you.html", "Thank You | Freedom Bitcoin", "Thanks for reaching out.",
          hero("THANK YOU", "We received your message and will get back to you within 1–2 business days.") +
-         '<section class="section"><div class="container narrow center"><a class="btn btn--gold" href="index.html">Back to home</a></div></section>', noindex=True)
+         '<section class="section"><div class="container center"><a class="btn btn--gold" href="index.html">Back to home</a></div></section>', noindex=True)
     page("404.html", "Page Not Found | Freedom Bitcoin", "Page not found.",
          hero("PAGE NOT FOUND", "That page doesn't exist.") +
-         '<section class="section"><div class="container narrow center"><a class="btn btn--gold" href="index.html">Go to the home page</a></div></section>', noindex=True)
+         '<section class="section"><div class="container center"><a class="btn btn--gold" href="index.html">Go to the home page</a></div></section>', noindex=True)
 
 def build_meta():
     sm = "".join(f"<url><loc>{SITE}/{'' if f == 'index.html' else f.replace('.html', '')}</loc><lastmod>{TODAY}</lastmod></url>"
