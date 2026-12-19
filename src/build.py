@@ -9,8 +9,10 @@ SITE = "https://www.freedom-bitcoin.com"
 YEAR = datetime.date.today().year
 TODAY = datetime.date.today().isoformat()
 
-# Web3Forms access key (public-safe). Contact + order form submissions are emailed to the address it was created for.
-WEB3FORMS_KEY = "6152cb1c-9988-4dcd-b2eb-d31de7eb3fe3"
+# Forms post to FormSubmit.co (free). FORM_TO gets each submission; FORM_CC get copies.
+# After FormSubmit's activation email is confirmed, replace FORM_TO with the private code it gives (hides the address).
+FORM_TO = "swaldrop@gmail.com"
+FORM_CC = "cbrjosh@aol.com,info@polymerbit.com"
 USE_CUSTOM_DOMAIN = False  # True once freedom-bitcoin.com DNS points at GitHub Pages (writes docs/CNAME)
 GA_ID = ""  # optional Google Analytics 4 id, e.g. "G-XXXXXXX"
 
@@ -180,14 +182,13 @@ def hero(h1, sub=""):
     return f'<section class="page-hero"><div class="container"><h1>{h1}</h1>{s}</div></section>'
 
 def form(fields, subject, button="Submit"):
-    if not WEB3FORMS_KEY:
-        print("WARNING: WEB3FORMS_KEY is empty, forms will not send")
-    return f"""<form class="form" action="https://api.web3forms.com/submit" method="POST">
-  <input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">
-  <input type="hidden" name="subject" value="{e(subject)}">
-  <input type="hidden" name="from_name" value="Freedom-Bitcoin.com">
-  <input type="hidden" name="redirect" value="{SITE}/thank-you">
-  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    return f"""<form class="form" action="https://formsubmit.co/{FORM_TO}" method="POST">
+  <input type="hidden" name="_subject" value="{e(subject)}">
+  <input type="hidden" name="_cc" value="{FORM_CC}">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="{SITE}/thank-you.html">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   {fields}
   <button class="btn btn--gold" type="submit">{button}</button>
 </form>"""
