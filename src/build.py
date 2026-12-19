@@ -11,6 +11,7 @@ TODAY = datetime.date.today().isoformat()
 
 # Web3Forms access key (public-safe). Contact + order form submissions are emailed to the address it was created for.
 WEB3FORMS_KEY = "6152cb1c-9988-4dcd-b2eb-d31de7eb3fe3"
+USE_CUSTOM_DOMAIN = False  # True once freedom-bitcoin.com DNS points at GitHub Pages (writes docs/CNAME)
 GA_ID = ""  # optional Google Analytics 4 id, e.g. "G-XXXXXXX"
 
 BIZ = {"name": "Freedom Bitcoin", "domain": "Freedom-Bitcoin.com"}
@@ -354,14 +355,18 @@ def build_forms():
          '<section class="section"><div class="container narrow center"><a class="btn btn--gold" href="index.html">Back to home</a></div></section>', noindex=True)
     page("404.html", "Page Not Found | Freedom Bitcoin", "Page not found.",
          hero("PAGE NOT FOUND", "That page doesn't exist.") +
-         '<section class="section"><div class="container narrow center"><a class="btn btn--gold" href="/">Go to the home page</a></div></section>', noindex=True)
+         '<section class="section"><div class="container narrow center"><a class="btn btn--gold" href="index.html">Go to the home page</a></div></section>', noindex=True)
 
 def build_meta():
     sm = "".join(f"<url><loc>{SITE}/{'' if f == 'index.html' else f.replace('.html', '')}</loc><lastmod>{TODAY}</lastmod></url>"
                  for f, n in PAGES if not n)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /thank-you\n\nSitemap: {SITE}/sitemap.xml\n")
-    open(os.path.join(OUT, "CNAME"), "w").write("www.freedom-bitcoin.com\n")
+    cname = os.path.join(OUT, "CNAME")
+    if USE_CUSTOM_DOMAIN:
+        open(cname, "w").write("www.freedom-bitcoin.com\n")
+    elif os.path.exists(cname):
+        os.remove(cname)
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
 
 if __name__ == "__main__":
