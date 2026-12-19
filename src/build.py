@@ -272,7 +272,7 @@ def build_lists():
   <div class="intro">
   <p>Each coin we create is uniquely identified by a serial number and a corresponding Bitcoin public address.</p>
   <p>Verify your {c["label"]} BTC Freedom coin below, or click any address to confirm it and its amount on <a href="https://www.blockchain.com/explorer" target="_blank" rel="noopener">Blockchain.com</a>.</p>
-  <p><a class="btn btn--ghost" href="data/{csvname}" download>Download the full list (spreadsheet)</a></p>
+  <p class="center"><a class="btn btn--ghost" href="data/{csvname}" download>Download the full list (spreadsheet)</a></p>
   </div>
   <div class="table-tools"><label for="q">Find your coin</label><input id="q" type="search" placeholder="Serial number, identifier, or address" data-filter="addr-table"></div>
   <p class="muted small center">Below is a full list of all {len(rows)} coin serial numbers and associated addresses.</p>
