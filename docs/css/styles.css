@@ -39,7 +39,7 @@ p,li{text-wrap:pretty}h1,h2,h3,.lead,.tagline,th,label,legend{text-wrap:balance}
 .home-hero{padding:64px 0 56px;background:radial-gradient(ellipse at 75% 40%,rgba(241,194,50,.12),transparent 60%),linear-gradient(180deg,#101318,#0b0d10)}
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
 .home-hero h1{font-size:clamp(2.2rem,3.6vw,3.3rem);white-space:nowrap}
-.tagline{font-size:1.35rem;font-weight:700;color:var(--gold);margin-top:-.3em}
+.tagline{font-size:1.35rem;font-weight:700;color:var(--gold);margin-top:0}
 .hero-coin{width:100%;max-width:480px;justify-self:center;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-coin{max-width:320px;order:-1}.home-hero h1{white-space:normal;font-size:clamp(1.9rem,8vw,2.6rem)}}
@@ -92,3 +92,4 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .footer-links a,.table-tools label{white-space:nowrap}
 @media (max-width:600px){.search{flex-wrap:wrap}.search input{min-width:0;flex-basis:100%}.table-tools .btn{width:100%;text-align:center}}
 .home-hero p{text-wrap:wrap}
+.page-hero h1:has(+ .lead),.home-hero h1{margin-bottom:.2em}
