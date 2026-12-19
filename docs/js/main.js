@@ -9,3 +9,4 @@
         rows[i].hidden=!m;if(m)shown++;}
       if(none)none.hidden=shown>0;});}
 })();
+(function(){var r=document.querySelectorAll('form input[name=redirect]');for(var i=0;i<r.length;i++)r[i].value=new URL('thank-you.html',location.href).href;})();
